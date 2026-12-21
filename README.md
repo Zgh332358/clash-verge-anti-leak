@@ -14,6 +14,32 @@
    - `🔍 谷歌服务`、`🤖 AI 服务`、`📹 油管视频` 默认统一走同一出口地区（默认美国节点），避免日/美/港跨区跳 IP 触发风控。
 
 > 仅支持 **Mihomo（Clash.Meta）** 内核，不兼容已停止维护的 Clash Premium 旧内核。
+>
+> 💡 本项目灵感与初始分流思路来源于好友 [@LingJingMaster](https://github.com/LingJingMaster) 的 [LingJingMaster/Clash-Rules](https://github.com/LingJingMaster/Clash-Rules)，在其基础上针对 **Clash Verge Rev 桌面端防泄露与多倍率节点** 场景进行了重构。详见下方[与 LingJingMaster/Clash-Rules 的关系](#与-lingjingmasterclash-rules-的关系)。
+
+---
+
+## 与 LingJingMaster/Clash-Rules 的关系
+
+本仓库与好友维护的 [LingJingMaster/Clash-Rules](https://github.com/LingJingMaster/Clash-Rules) 属于**同源衍生、定位互补**的关系：
+
+- **[LingJingMaster/Clash-Rules](https://github.com/LingJingMaster/Clash-Rules)**（由 [Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules) 转换而来）  
+  主打**全场景精细分流与跨端一致体验**，内置了香港银行/汇丰直连、香港券商、邮件服务、Apple 推送以及微信/游戏细节例外等实用规则，采用经典的 `fake-ip` 与地区自动测速（`url-test`）方案。
+- **本仓库（`clash-verge-anti-leak`）**  
+  在其防泄露与分流思路的启发下，面向 **Windows / 桌面端 Clash Verge Rev + 重度 Google / AI 用户** 做了定向重构，主要差异如下：
+
+| 对比维度 | [LingJingMaster/Clash-Rules](https://github.com/LingJingMaster/Clash-Rules) | 本仓库 (`clash-verge-anti-leak`) |
+| :--- | :--- | :--- |
+| **使用方式** | 独立 `Clash.yaml`（替换订阅链接导入） | 同时提供独立 `Clash.yaml` 与 Clash Verge **全局覆写脚本** `script.js`（保留原订阅流量条与自动更新） |
+| **DNS 模式** | `fake-ip` + 域名形式海外 DoH | `redir-host` + `sniffer` + 纯 IP 海外 DoH（避免与 Chrome/Edge `#local-network-access-check` 冲突） |
+| **WebRTC 策略** | 独立分组，默认 `DIRECT`（可手动切换） | 独立分组，默认走代理（可切换 `REJECT`） |
+| **Google / AI 出口** | Google（日本）、AI（美国）、YouTube（节点选择）分开分流 | 默认统一至同一地区出口（美国节点），降低跨区风控概率 |
+| **地区组与倍率控制** | `url-test` 自动择优 | 地区组默认手动 `select` + 独立 `⚡ 低倍率自动` 组，并针对信息节点与 `TW入口` 优化正则过滤 |
+| **特色规则集** | 涵盖香港银行、券商、邮件、Apple 推送、手游等丰富自定义规则 | 采用官方 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) `.mrs` 二进制规则集，附带一键防泄露自检脚本 |
+
+**如何选择**：
+- 如果你需要**香港银行/券商、邮件、Apple 推送**或习惯与 Shadowrocket 保持一致的完整细分规则，推荐直接使用 [LingJingMaster/Clash-Rules](https://github.com/LingJingMaster/Clash-Rules)。
+- 如果你主力使用 **Clash Verge Rev**，更在意 **Chrome LNA / FakeIP 零冲突、DNS/WebRTC 防泄露、Google/AI 同区出口与低倍率流量控制**，可以直接使用本仓库。
 
 ---
 
@@ -119,6 +145,6 @@ clash-verge-anti-leak/
 
 ## 致谢与许可
 
+- 灵感来源与参考：[LingJingMaster/Clash-Rules](https://github.com/LingJingMaster/Clash-Rules)（好友 [@LingJingMaster](https://github.com/LingJingMaster) 维护，MIT License）
 - 规则集来源：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)
-- 分流思路参考：[LingJingMaster/Clash-Rules](https://github.com/LingJingMaster/Clash-Rules)（MIT License）
 - 本项目基于 [MIT License](LICENSE) 开源。
