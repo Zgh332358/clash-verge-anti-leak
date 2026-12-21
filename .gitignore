@@ -1,0 +1,12 @@
+# Never commit private subscriptions, local configs, or downloaded provider caches
+*.local.yaml
+*.local.yml
+*.secret.yaml
+proxies/
+providers/
+rules/upstream/
+cache.db
+*.bak
+*.log
+.DS_Store
+Thumbs.db

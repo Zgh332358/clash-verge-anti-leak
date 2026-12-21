@@ -1,0 +1,50 @@
+# Minimal Clash Verge Rev Global Merge Template (DNS + Sniffer only)
+# Use this if you want to keep your subscription's own proxy-groups & rules,
+# and ONLY fix mainland DNS leaks + FakeIP/Chrome Local Network Access conflicts.
+# For full rule-sets, WebRTC protection, and smart region groups, use `override/script.js` instead.
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - Mijia Cloud
+    - '+.push.apple.com'
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: redir-host
+  respect-rules: true
+  use-hosts: true
+  use-system-hosts: true
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+    - system
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+    - system
+  direct-nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  nameserver-policy:
+    'geosite:private':
+      - system
